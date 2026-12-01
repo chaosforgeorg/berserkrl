@@ -122,7 +122,7 @@ function BeingSkills.Blink(self, _, dist)
 	if dist < 3 and self.energy > 20 and self.hp < self.hp_max / 2 then
 		local s = self.position
 		local c = level:random_coord( function(c) 
-				return level:get_being(c) == nil and c:distance( s ) > 3
+				return level:get_being(c) == nil and coord.fast_distance( c, s ) > 3
 			end,
 			area.around( s, 5 )
 		)

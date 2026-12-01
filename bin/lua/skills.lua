@@ -238,7 +238,7 @@ register_skill "bombs"
 			ui.msg( "Suicide? Too easy... ")
 			return false
 		end
-		if target:distance( p.position ) > 7 then
+		if coord.fast_distance( target, p.position ) > 7 then
 			ui.msg( "That's too far!") 
 			return false
 		end
@@ -399,7 +399,7 @@ register_skill "whirlwind"
 			return false
 		end
 		p.energy = p.energy - cost
-		for c in p.position:around_coords() do
+		for c in coord.around( p.position ) do
 			p:attack( c , { AF_SWEEP } )
 		end
 		p.speed_count = p.speed_count - ( 2250 - level*250 )
