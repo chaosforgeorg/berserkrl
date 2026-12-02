@@ -25,7 +25,7 @@ function generator.place_city()
 	local door_cell  = cells["open_door"].nid
 
 	for i=1,tries do
-		local room = area.random_subarea( city, coord.random( dim_min, dim_max ) )
+		local room = city:random_subarea( coord.random( dim_min, dim_max ) )
 		if level:scan( room, good_cell ) then
 			local wall_cell  = cells["wooden_wall"].nid
 			local floor_cell = cells["wooden_floor"].nid
@@ -35,7 +35,7 @@ function generator.place_city()
 			end
 			room:shrink(1)
 			level:fill( wall_cell, room )
-			level:set_cell( area.random_inner_edge_coord( room ), door_cell )
+			level:set_cell( room:random_inner_edge_coord(), door_cell )
 			room:shrink(1)
 			level:fill( floor_cell, room )
 		end
